@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Calculatrice Intelligente</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0077ff">
+</head>
+
+<body class="dark">
+
+<div class="calculator">
+
+  <h2>Calculatrice</h2>
+
+  <!-- Écran d'affichage -->
+  <input type="text" id="display" disabled>
+
+  <!-- Boutons chiffres et opérations -->
+  <div class="buttons">
+    <button onclick="clearDisplay()">C</button>
+    <button onclick="deleteLast()">⌫</button>
+    <button onclick="append('/')">÷</button>
+    <button onclick="append('*')">×</button>
+
+    <button onclick="append('7')">7</button>
+    <button onclick="append('8')">8</button>
+    <button onclick="append('9')">9</button>
+    <button onclick="append('-')">-</button>
+
+    <button onclick="append('4')">4</button>
+    <button onclick="append('5')">5</button>
+    <button onclick="append('6')">6</button>
+    <button onclick="append('+')">+</button>
+
+    <button onclick="append('1')">1</button>
+    <button onclick="append('2')">2</button>
+    <button onclick="append('3')">3</button>
+    <button onclick="calculate()">=</button>
+
+    <button onclick="append('0')" class="zero">0</button>
+    <button onclick="append('.')">.</button>
+  </div>
+
+  <!-- Bouton Expliquer -->
+  <button class="explainBtn" onclick="explain()">Expliquer l'opération</button>
+
+  <!-- Sélecteur de thème sous le bouton Expliquer -->
+  <div class="theme-selector">
+    <label>Choisir un thème :</label>
+    <select onchange="changeTheme(this.value)">
+      <option value="dark">Sombre</option>
+      <option value="light">Clair</option>
+      <option value="blue">Bleu</option>
+      <option value="green">Vert</option>
+    </select>
+  </div>
+
+  <!-- Zone d'explication -->
+  <div id="explanation"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
